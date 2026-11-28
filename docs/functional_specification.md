@@ -1,12 +1,23 @@
 # Artifact 機能仕様
 
+本書は成果物とレビューの既存仕様、およびVersion 1のレビュー期限の要件を扱う。画面構成と担当別一覧は [画面構成・一覧機能仕様](navigation_specification.md) を参照する。
+
+## 閲覧認可
+
+- 成果物詳細とレビュー履歴は、ログイン済みの閲覧可能なユーザーに公開する。`draft` はCreatorのみ、その他の状態はCreator・現在のReviewer・現在のApproverが閲覧できる。
+- 担当者の認可は現在の担当割り当てで判定する。担当が変更された場合、外れた担当者は過去のレビューを提出していても、その履歴を根拠に閲覧権限を得ない。
+- 成果物詳細のレビュー集計、レビュー一覧・詳細には共通の公開条件を適用する。Creatorは他の担当者の提出直後からそのレビューを確認できる。現在のReviewer・Approverは、過去ラウンドを閲覧でき、現在ラウンドは本人のレビュー提出が成功してから閲覧できる。閲覧可能な成果物の中で、公開前のレビュー詳細URLを直接指定した場合は404を返す。
+- 成果物の詳細を閲覧できない場合は既存の成果物一覧へ遷移する。下書きの詳細にはレビュー履歴へのリンクを表示しない。
+
+---
+
 ## 作成
 ### 実行できるUser
 - ログイン済みUser
 
 ### 実行条件
 - title 必須
-- review_deadline 必須
+- review_deadline 必須。過去の期限は指定できない
 - approver 必須
 - ReviewerとApproverには、同じユーザーを選択できない
 - CreatorはReviewer・Approverになれない
@@ -59,13 +70,13 @@
 - Artifact編集画面が表示される
 - 422 Unprocessable Entity
 
-#### Reviewer + 編集可能状態
+#### Creator以外 + 編集可能状態
 - draft
 - revision_required
 
 → 認可による操作拒否
 - Creatorだけが編集・更新できるエラーメッセージが表示される
-- Artifact詳細画面が表示される
+- 既存の成果物一覧画面へ遷移する
 
 #### Creator + 編集不可状態
 - pending_review
@@ -100,10 +111,10 @@
 - ファイルが添付されていないエラーメッセージが表示される
 - 成果物詳細画面が表示される
 
-#### Reviewer + draft
+#### Creator以外 + draft
 → 認可による操作拒否
 - Creatorだけが提出できるエラーメッセージが表示される
-- Artifact詳細画面が表示される
+- 既存の成果物一覧画面へ遷移する
 
 #### Creator + 提出不可状態
 - pending_review
@@ -140,10 +151,10 @@
 - 入力内容に応じたエラーメッセージが表示される
 - Artifact詳細画面が表示される
 
-#### Reviewer + revision_required
+#### Creator以外 + revision_required
 → 認可による操作拒否
 - Creatorだけが再提出できるエラーメッセージが表示される
-- Artifact詳細画面が表示される
+- 既存の成果物一覧画面へ遷移する
 
 #### Creator + 再提出不可状態
 - draft
@@ -169,10 +180,10 @@
 - リダイレクト時のHTTPステータスコードとして 303 See Other を返す
 
 ### 失敗時
-#### Reviewer + draft
+#### Creator以外 + draft
 → 認可による操作拒否
 - Creatorだけが削除できるエラーメッセージが表示される
-- Artifact詳細画面が表示される
+- 既存の成果物一覧画面へ遷移する
 
 #### Creator + 削除不可状態
 - pending_review
@@ -214,14 +225,31 @@ Artifact作成
 - Creator
 - Reviewer・Approverどちらにも選択されていないUser
 
+### Reviewの登録条件
+
+- `pending_review` または `reviewing` の成果物が対象。成果物・担当者・ラウンドの組み合わせごとに1件登録できる。
+- 登録時に成果物の現在ラウンドを記録する。過去ラウンドの提出状況は、現在ラウンドの登録可否に影響しない。
+- 結果は必須。Reviewerは `ok` または `uneasy`、Approverは `ok`、`uneasy`、`ng` から選ぶ。
+- 期限の扱いは [レビュー期限](#レビュー期限) を参照する。
+
 ### Review作成後の状態遷移
 
 #### 最初のReviewが作成された場合
 - pending_review → reviewing
 
-#### Reviewer全員とApproverのReviewが完了した場合
+#### 現在ラウンドでReviewer全員とApproverのReviewが完了した場合
 - Approverがok → reviewed
 - Approverがuneasyまたはng → revision_required
+
+最終状態への遷移には全員の提出が必要。Approverが先に提出しても、割り当てられたReviewerの提出を待つ。Reviewerの結果の種類は最終状態に影響しない。
+
+[状態遷移図](state_diagram.drawio.png)と[補足図](read_me.drawio.png)は参考資料。図の「提出」は作成後の下書きに対する提出操作に対応する。また、最終状態を決めるのはApproverの結果であり、実際に最終状態へ遷移するのは現在ラウンドの最後の担当者が提出したときとなる。
+
+## レビュー期限
+
+**Version 1の要件**として、レビュー期限を過ぎた成果物へのレビュー登録を禁止する。期限延長や遅延履歴の管理は [Version 2以降](navigation_specification.md#version-2以降に延期する機能) を参照する。
+
+**現行実装との差**として、[Artifact](../app/models/artifact.rb)には成果物保存時の期限バリデーションがある。[Review](../app/models/review.rb)および[ReviewsController](../app/controllers/reviews_controller.rb)には期限を直接確認する処理がない。レビュー登録時に成果物の状態が変わる場合は成果物保存時に期限が検証されるが、状態を更新しない場合には同じ検証を通らない。Version 1の実装設計では、状態遷移の有無にかかわらずレビュー登録を拒否できるようにする。
 
 ---
 ## ReviewCondition
