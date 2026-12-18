@@ -2,7 +2,7 @@
 
 Figmaの Dashboard - Default（`2:3`、1440×900px）を基準に、User Menu Open（`43:1108`）、Empty（`43:844`）、Expanded（`43:510`、1440×980px）の各状態を記録する。色・文字・余白の共通値は [design_tokens.md](design_tokens.md)、部品の詳細は [components.md](components.md) を参照する。表示条件・並び順などの機能仕様は [画面構成・一覧機能仕様](../navigation_specification.md) が正本であり、本書ではFigma上の見た目と配置のみを扱う。
 
-スクリーンショット: [通常状態](screenshots/dashboard-default.png) / [ユーザーメニュー展開](screenshots/dashboard-user-menu-open.png) / [0件](screenshots/dashboard-empty.png) / [展開](screenshots/dashboard-expanded.png)
+スクリーンショット: [通常状態](dashboard-default.png) / [ユーザーメニュー展開](dashboard-user-menu-open.png) / [0件](dashboard-empty.png) / [展開](dashboard-expanded.png)
 
 ## 画面全体の階層とレイアウト
 
@@ -20,7 +20,7 @@ Expanded フレームでは画面高さが980pxになり、SidebarとMain Conten
 
 ## Header
 
-1408×56px、背景 `#FAF9F5`、枠線 `#292929` 2px、角丸12px。Auto Layout は水平、padding 上下7px・左右24px、両端配置（SPACE_BETWEEN）、上下中央揃え。スクリーンショット: [header.png](screenshots/header.png)
+1408×56px、背景 `#FAF9F5`、枠線 `#292929` 2px、角丸12px。Auto Layout は水平、padding 上下7px・左右24px、両端配置（SPACE_BETWEEN）、上下中央揃え。スクリーンショット: [header.png](header.png)
 
 - 左端 Brand: ロゴアイコン（lucide:message-square-check、32×32px）とサービス名「Prejudge」（Inter 700 / 24px）を間隔8pxで横並び。
 - 右端 Header Actions: User Menu（[components.md](components.md#user-menu40269)）と New Artifact Button（[components.md](components.md#new-artifact-button40279)）を間隔24pxで横並び。
@@ -34,7 +34,7 @@ Expanded フレームでは画面高さが980pxになり、SidebarとMain Conten
 
 ## Sidebar
 
-232×828px、背景 `#FAF9F5`、右辺のみ `#292929` 2px の枠線。Auto Layout は垂直、間隔8px、padding 四辺16px、項目は左右中央揃え。スクリーンショット: [sidebar.png](screenshots/sidebar.png)
+232×828px、背景 `#FAF9F5`、右辺のみ `#292929` 2px の枠線。Auto Layout は垂直、間隔8px、padding 四辺16px、項目は左右中央揃え。スクリーンショット: [sidebar.png](sidebar.png)
 
 上から順に Sidebar Nav（198×44px）を配置する。
 

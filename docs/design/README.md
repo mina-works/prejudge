@@ -52,17 +52,17 @@ Componentsページ（`28:51`）:
 
 ## スクリーンショット
 
-`screenshots/` 配下に、Figmaの実フレームから書き出した画像を置く（AIによる再現画像ではない）。
+このフォルダに、Figmaの実フレームから書き出した画像を置く（AIによる再現画像ではない）。
 
 | ファイル | 内容 | 対象Node |
 | --- | --- | --- |
-| [dashboard-default.png](screenshots/dashboard-default.png) | ダッシュボード通常状態 | `2:3` |
-| [dashboard-user-menu-open.png](screenshots/dashboard-user-menu-open.png) | ユーザーメニュー展開状態 | `43:1108` |
-| [dashboard-empty.png](screenshots/dashboard-empty.png) | 全テーブル0件の状態 | `43:844` |
-| [dashboard-expanded.png](screenshots/dashboard-expanded.png) | Creatorテーブル展開状態 | `43:510` |
-| [header.png](screenshots/header.png) | Header単体 | `2:5` |
-| [sidebar.png](screenshots/sidebar.png) | Sidebar単体 | `2:6` |
-| [components.png](screenshots/components.png) | Dashboard UI Components フレーム | `38:19` |
+| [dashboard-default.png](dashboard-default.png) | ダッシュボード通常状態 | `2:3` |
+| [dashboard-user-menu-open.png](dashboard-user-menu-open.png) | ユーザーメニュー展開状態 | `43:1108` |
+| [dashboard-empty.png](dashboard-empty.png) | 全テーブル0件の状態 | `43:844` |
+| [dashboard-expanded.png](dashboard-expanded.png) | Creatorテーブル展開状態 | `43:510` |
+| [header.png](header.png) | Header単体 | `2:5` |
+| [sidebar.png](sidebar.png) | Sidebar単体 | `2:6` |
+| [components.png](components.png) | Dashboard UI Components フレーム | `38:19` |
 
 ## 注意事項
 
