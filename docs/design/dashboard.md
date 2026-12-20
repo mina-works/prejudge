@@ -151,7 +151,7 @@ Figma上に設定されている遷移は以下の2種類のみ。いずれも�
 | Creator Table の Table Toggle（Collapsed）をクリック | Creator Table が Expanded になる |
 | Creator Table の Table Toggle（Expanded）をクリック | Creator Table が Collapsed に戻る |
 
-Sidebar の項目、成果物名、New Artifact Button、「ログアウト」には遷移が設定されていない（プロトタイプ上は押しても何も起きない）。
+Sidebar の項目、成果物名、New Artifact Button、「ログアウト」には遷移が設定されていない（プロトタイプ上は押しても何も起きない）。成果物名のテキストには下線（textDecoration: UNDERLINE）が付いており、文字色は他の値と同じ `#292929`。
 
 ## Figma上に存在しない要素
 
@@ -160,7 +160,6 @@ Sidebar の項目、成果物名、New Artifact Button、「ログアウト」�
 - ページネーション
 - 期限超過・期限間近の強調表示（赤字など）。サンプルの期限はすべて通常の文字色
 - ホバー、フォーカス、押下、無効状態の見た目
-- 成果物名のリンク表現（下線や色分けはなく、他の値と同じ `#292929`）
 - 担当者のアバター画像（名前のテキストのみ）
 - モバイル・狭い画面幅のレイアウト
 - 完了済み成果物、担当別一覧、成果物詳細など他画面のフレーム（Page 1 にあるのはダッシュボード4状態と Reference 画像のみ）

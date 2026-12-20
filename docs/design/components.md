@@ -95,7 +95,7 @@ Reviewer Table と Approver Table には展開状態のVariantが存在しない
 
 ### Artifact Row（3種）
 
-1096×36px。下辺のみ `#E1E1E1` 1px の罫線（最終行は罫線なしのインスタンスがある）。成果物名は Noto Sans JP 500 / 14px、その他の値は 400 / 14px。成果物名の列のみ左揃え、他の列は中央揃え。セルの左右padding は8px。
+1096×36px。下辺のみ `#E1E1E1` 1px の罫線（最終行は罫線なしのインスタンスがある）。成果物名は Noto Sans JP 500 / 14px で下線（UNDERLINE）付き、その他の値は 400 / 14px。成果物名の列のみ左揃え、他の列は中央揃え。セルの左右padding は8px。
 
 テキストプロパティ:
 
