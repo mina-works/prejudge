@@ -4,6 +4,10 @@ Prejudge Version 1 のダッシュボード画面について、Figmaファイ�
 
 画面構成・表示条件・並び順などの機能仕様は既存の [画面構成・一覧機能仕様](../navigation_specification.md) と [Artifact 機能仕様](../functional_specification.md) が正本であり、本書はそれらを置き換えない。視覚面の方針は [画面デザイン方針](../design_guidelines.md) を参照する。本書は「Figma上に実際に描かれている値と構造」の記録である。両者の食い違いは [discrepancies.md](discrepancies.md) に分けて記録し、どちらが正しいかは判断しない。
 
+## 制作予定の承認済みデザイン
+
+[独立一覧画面デザイン仕様](list_screens.md) に4種類の一覧画面（通常・0件の計8フレーム）の承認済み制作方針と再開手順を記録する。こちらはFigma未制作の仕様であり、以下の実測記録とは区別する。
+
 ## 参照情報
 
 | 項目 | 内容 |
@@ -46,6 +50,7 @@ Componentsページ（`28:51`）:
 | [design_tokens.md](design_tokens.md) | 色・タイポグラフィ・余白・角丸・ボーダー・影の実測値と使用箇所 |
 | [components.md](components.md) | 実在するコンポーネントとVariants、共通化候補 |
 | [dashboard.md](dashboard.md) | ダッシュボード画面固有の仕様（階層、レイアウト、各要素、表示状態） |
+| [list_screens.md](list_screens.md) | 独立一覧4画面の承認済み制作方針（Figma未制作） |
 | [discrepancies.md](discrepancies.md) | 既存の機能仕様・デザイン方針とFigmaデザインの食い違い一覧 |
 
 共通の値（色・文字・余白など）は [design_tokens.md](design_tokens.md) に、共通部品は [components.md](components.md) に集約し、[dashboard.md](dashboard.md) からは相対リンクで参照して重複させない。
