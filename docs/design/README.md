@@ -55,6 +55,10 @@ Componentsページ（`28:51`）:
 
 共通の値（色・文字・余白など）は [design_tokens.md](design_tokens.md) に、共通部品は [components.md](components.md) に集約し、[dashboard.md](dashboard.md) からは相対リンクで参照して重複させない。
 
+## レビュー登録画面（制作前）
+
+[review_registration.md](review_registration.md) にレビュー登録画面の承認済み制作方針、判定・理由・コメントの表示と入力条件、過去履歴、提出確認、Figma制作・検収と実装設計の引き継ぎを記録する。Figma未制作の仕様であり、実測記録とは区別する。
+
 ## スクリーンショット
 
 このフォルダに、Figmaの実フレームから書き出した画像を置く（AIによる再現画像ではない）。
